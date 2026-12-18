@@ -30,15 +30,15 @@ Un petit site existe déjà. Il n'a qu'**une seule page** : un formulaire de ré
 
 Le fichier `NOTES.md` contient un aide-mémoire (Flight, PDO, dates) et l'espace pour vos réponses.
 
-| Fichier ou dossier | Rôle |
-|---|---|
-| `public/index.php` | Les routes Flight. Pour l'instant : seulement `GET /`. |
-| `views/accueil.php` | La page unique (formulaire + liste). Déjà prête. |
-| `src/Database.php` | Connexion à la base SQLite. Déjà prête. |
-| `schema.sql`, `seed.sql` | Les tables et les données de démonstration. |
-| `bin/init-db.php` | Recrée la base. À relancer pour repartir des données d'origine. |
-| `modeles/` | Modèles de journaux à copier dans `journal/`. |
-| `journal/` | Vos journaux (un par personne). |
+| Fichier ou dossier       | Rôle                                                            |
+| ------------------------ | --------------------------------------------------------------- |
+| `public/index.php`       | Les routes Flight. Pour l'instant : seulement `GET /`.          |
+| `views/accueil.php`      | La page unique (formulaire + liste). Déjà prête.                |
+| `src/Database.php`       | Connexion à la base SQLite. Déjà prête.                         |
+| `schema.sql`, `seed.sql` | Les tables et les données de démonstration.                     |
+| `bin/init-db.php`        | Recrée la base. À relancer pour repartir des données d'origine. |
+| `modeles/`               | Modèles de journaux à copier dans `journal/`.                   |
+| `journal/`               | Vos journaux (un par personne).                                 |
 
 ---
 
@@ -56,10 +56,10 @@ Le fichier `NOTES.md` contient un aide-mémoire (Flight, PDO, dates) et l'espace
 
 **Table `menus`**
 
-| code | libellé | prix d'un couvert |
-|---|---|---|
-| `classique` | riz, légumes et laoka | 3 000 Ar |
-| `zebu` | riz et romazava de zébu | 4 500 Ar |
+| code        | libellé                 | prix d'un couvert |
+| ----------- | ----------------------- | ----------------- |
+| `classique` | riz, légumes et laoka   | 3 000 Ar          |
+| `zebu`      | riz et romazava de zébu | 4 500 Ar          |
 
 **Table `reservations`** : `id`, `client`, `menu`, `couverts` (par jour), `date_debut`, `date_fin`, `montant`, `statut` (`confirmee` ou `annulee`), `date_reservation` (la date du jour au moment de la réservation), `date_annulation`, `remboursement`.
 
@@ -132,32 +132,32 @@ Pour **chaque jour** de la période demandée :
 
 Date du jour : `2026-03-02` pour tous les cas.
 
-| N° | Cas | Entrée | Résultat attendu |
-|---|---|---|---|
-| N1-01 | R1 · Nom absent | client « » (champ laissé vide) ; menu classique ; couverts « 20 » ; du « 2026-04-10 » au « 2026-04-10 » | Refusé — R1 |
-| N1-02 | R1 · Nom fait seulement d'espaces | client « trois espaces » ; menu classique ; couverts « 20 » ; du « 2026-04-10 » au « 2026-04-10 » | Refusé — R1 |
-| N1-03 | R1 · Nom de 41 lettres | client « la lettre a répétée 41 fois » ; menu classique ; couverts « 20 » ; du « 2026-04-10 » au « 2026-04-10 » | Refusé — R1 |
-| N1-04 | R1 · Couverts à zéro | client « Rakoto » ; menu classique ; couverts « 0 » ; du « 2026-04-10 » au « 2026-04-10 » | Refusé — R1 |
-| N1-05 | R1 · Trop de couverts | client « Rakoto » ; menu classique ; couverts « 51 » ; du « 2026-04-10 » au « 2026-04-10 » | Refusé — R1 |
-| N1-06 | R1 · Couverts non numérique | client « Rakoto » ; menu classique ; couverts « abc » ; du « 2026-04-10 » au « 2026-04-10 » | Refusé — R1 |
-| N1-07 | R1 · Couverts avec virgule | client « Rakoto » ; menu classique ; couverts « 12,5 » ; du « 2026-04-10 » au « 2026-04-10 » | Refusé — R1 |
-| N1-08 | R1 · Menu inconnu | client « Rakoto » ; menu poulet ; couverts « 20 » ; du « 2026-04-10 » au « 2026-04-10 » | Refusé — R1 |
-| N1-09 | R1 · Limite haute : 50 couverts | client « Rakoto » ; menu classique ; couverts « 50 » ; du « 2026-04-20 » au « 2026-04-20 » | Accepté |
-| N1-10 | R2 · Fin avant le début | client « Rakoto » ; menu classique ; couverts « 20 » ; du « 2026-04-12 » au « 2026-04-11 » | Refusé — R2 |
-| N1-11 | R2 · Date qui n'existe pas | client « Rakoto » ; menu classique ; couverts « 20 » ; du « 2026-02-30 » au « 2026-02-30 » | Refusé — R2 |
-| N1-12 | R2 · Mauvais format de date | client « Rakoto » ; menu classique ; couverts « 20 » ; du « 10/04/2026 » au « 10/04/2026 » | Refusé — R2 |
-| N1-13 | R2 · Six jours de suite | client « Rakoto » ; menu classique ; couverts « 20 » ; du « 2026-04-10 » au « 2026-04-15 » | Refusé — R2 |
-| N1-14 | R2 · Limite : cinq jours de suite | client « Rakoto » ; menu classique ; couverts « 20 » ; du « 2026-04-27 » au « 2026-05-01 » | Accepté |
-| N1-15 | R3 · Début le jour même | client « Rakoto » ; menu classique ; couverts « 20 » ; du « 2026-03-02 » au « 2026-03-02 » | Refusé — R3 |
-| N1-16 | R3 · Début demain | client « Rakoto » ; menu classique ; couverts « 20 » ; du « 2026-03-03 » au « 2026-03-03 » | Refusé — R3 |
-| N1-17 | R3 · Limite : début dans 2 jours | client « Rakoto » ; menu classique ; couverts « 20 » ; du « 2026-03-04 » au « 2026-03-04 » | Accepté |
-| N1-18 | R4 · Dernier couvert disponible (110 + 10 = 120) | client « Rakoto » ; menu classique ; couverts « 10 » ; du « 2026-03-11 » au « 2026-03-11 » | Accepté |
-| N1-19 | R4 · Un couvert de trop (110 + 11 = 121) | client « Rakoto » ; menu classique ; couverts « 11 » ; du « 2026-03-11 » au « 2026-03-11 » | Refusé — R4 |
-| N1-20 | R4 · Période de 3 jours, un jour juste complet | client « Rakoto » ; menu classique ; couverts « 10 » ; du « 2026-03-12 » au « 2026-03-14 » | Accepté |
-| N1-21 | R4 · Période de 3 jours, un jour dépassé | client « Rakoto » ; menu classique ; couverts « 11 » ; du « 2026-03-12 » au « 2026-03-14 » | Refusé — R4 |
-| N1-22 | R4 · Réservation annulée non comptée (80 + 40 = 120) | client « Rakoto » ; menu classique ; couverts « 40 » ; du « 2026-03-10 » au « 2026-03-10 » | Accepté |
-| N1-23 | R4 · Période qui recouvre plusieurs réservations | client « Rakoto » ; menu classique ; couverts « 11 » ; du « 2026-03-08 » au « 2026-03-12 » | Refusé — R4 |
-| N1-24 | R4 · Période sans aucune autre réservation | client « Rakoto » ; menu classique ; couverts « 50 » ; du « 2026-03-20 » au « 2026-03-22 » | Accepté |
+| N°    | Cas                                                  | Entrée                                                                                                          | Résultat attendu |
+| ----- | ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ---------------- |
+| N1-01 | R1 · Nom absent                                      | client « » (champ laissé vide) ; menu classique ; couverts « 20 » ; du « 2026-04-10 » au « 2026-04-10 »         | Refusé — R1      |
+| N1-02 | R1 · Nom fait seulement d'espaces                    | client « trois espaces » ; menu classique ; couverts « 20 » ; du « 2026-04-10 » au « 2026-04-10 »               | Refusé — R1      |
+| N1-03 | R1 · Nom de 41 lettres                               | client « la lettre a répétée 41 fois » ; menu classique ; couverts « 20 » ; du « 2026-04-10 » au « 2026-04-10 » | Refusé — R1      |
+| N1-04 | R1 · Couverts à zéro                                 | client « Rakoto » ; menu classique ; couverts « 0 » ; du « 2026-04-10 » au « 2026-04-10 »                       | Refusé — R1      |
+| N1-05 | R1 · Trop de couverts                                | client « Rakoto » ; menu classique ; couverts « 51 » ; du « 2026-04-10 » au « 2026-04-10 »                      | Refusé — R1      |
+| N1-06 | R1 · Couverts non numérique                          | client « Rakoto » ; menu classique ; couverts « abc » ; du « 2026-04-10 » au « 2026-04-10 »                     | Refusé — R1      |
+| N1-07 | R1 · Couverts avec virgule                           | client « Rakoto » ; menu classique ; couverts « 12,5 » ; du « 2026-04-10 » au « 2026-04-10 »                    | Refusé — R1      |
+| N1-08 | R1 · Menu inconnu                                    | client « Rakoto » ; menu poulet ; couverts « 20 » ; du « 2026-04-10 » au « 2026-04-10 »                         | Refusé — R1      |
+| N1-09 | R1 · Limite haute : 50 couverts                      | client « Rakoto » ; menu classique ; couverts « 50 » ; du « 2026-04-20 » au « 2026-04-20 »                      | Accepté          |
+| N1-10 | R2 · Fin avant le début                              | client « Rakoto » ; menu classique ; couverts « 20 » ; du « 2026-04-12 » au « 2026-04-11 »                      | Refusé — R2      |
+| N1-11 | R2 · Date qui n'existe pas                           | client « Rakoto » ; menu classique ; couverts « 20 » ; du « 2026-02-30 » au « 2026-02-30 »                      | Refusé — R2      |
+| N1-12 | R2 · Mauvais format de date                          | client « Rakoto » ; menu classique ; couverts « 20 » ; du « 10/04/2026 » au « 10/04/2026 »                      | Refusé — R2      |
+| N1-13 | R2 · Six jours de suite                              | client « Rakoto » ; menu classique ; couverts « 20 » ; du « 2026-04-10 » au « 2026-04-15 »                      | Refusé — R2      |
+| N1-14 | R2 · Limite : cinq jours de suite                    | client « Rakoto » ; menu classique ; couverts « 20 » ; du « 2026-04-27 » au « 2026-05-01 »                      | Accepté          |
+| N1-15 | R3 · Début le jour même                              | client « Rakoto » ; menu classique ; couverts « 20 » ; du « 2026-03-02 » au « 2026-03-02 »                      | Refusé — R3      |
+| N1-16 | R3 · Début demain                                    | client « Rakoto » ; menu classique ; couverts « 20 » ; du « 2026-03-03 » au « 2026-03-03 »                      | Refusé — R3      |
+| N1-17 | R3 · Limite : début dans 2 jours                     | client « Rakoto » ; menu classique ; couverts « 20 » ; du « 2026-03-04 » au « 2026-03-04 »                      | Accepté          |
+| N1-18 | R4 · Dernier couvert disponible (110 + 10 = 120)     | client « Rakoto » ; menu classique ; couverts « 10 » ; du « 2026-03-11 » au « 2026-03-11 »                      | Accepté          |
+| N1-19 | R4 · Un couvert de trop (110 + 11 = 121)             | client « Rakoto » ; menu classique ; couverts « 11 » ; du « 2026-03-11 » au « 2026-03-11 »                      | Refusé — R4      |
+| N1-20 | R4 · Période de 3 jours, un jour juste complet       | client « Rakoto » ; menu classique ; couverts « 10 » ; du « 2026-03-12 » au « 2026-03-14 »                      | Accepté          |
+| N1-21 | R4 · Période de 3 jours, un jour dépassé             | client « Rakoto » ; menu classique ; couverts « 11 » ; du « 2026-03-12 » au « 2026-03-14 »                      | Refusé — R4      |
+| N1-22 | R4 · Réservation annulée non comptée (80 + 40 = 120) | client « Rakoto » ; menu classique ; couverts « 40 » ; du « 2026-03-10 » au « 2026-03-10 »                      | Accepté          |
+| N1-23 | R4 · Période qui recouvre plusieurs réservations     | client « Rakoto » ; menu classique ; couverts « 11 » ; du « 2026-03-08 » au « 2026-03-12 »                      | Refusé — R4      |
+| N1-24 | R4 · Période sans aucune autre réservation           | client « Rakoto » ; menu classique ; couverts « 50 » ; du « 2026-03-20 » au « 2026-03-22 »                      | Accepté          |
 
 ### Questions de réflexion (niveau 1)
 
@@ -169,12 +169,12 @@ Répondez en quelques phrases dans `NOTES.md`.
 
 ### Répartition du binôme (niveau 1)
 
-| Tâche | Contenu | Responsable | Relecture croisée |
-|---|---|---|---|
-| T1 | Route `POST /reserver` : lecture du formulaire, enregistrement avec montant 0, message de résultat | A | B |
-| T2 | R1 et R2 : validation des saisies et des dates | A | B |
-| T3 | R3 et R4 : délai et disponibilité | B | A |
-| T4 | Jeux d'essai du niveau 1 : A teste le code de B, B teste le code de A. Réponses aux questions. | A et B | |
+| Tâche | Contenu                                                                                            | Responsable | Relecture croisée |
+| ----- | -------------------------------------------------------------------------------------------------- | ----------- | ----------------- |
+| T1    | Route `POST /reserver` : lecture du formulaire, enregistrement avec montant 0, message de résultat | A           | B                 |
+| T2    | R1 et R2 : validation des saisies et des dates                                                     | A           | B                 |
+| T3    | R3 et R4 : délai et disponibilité                                                                  | B           | A                 |
+| T4    | Jeux d'essai du niveau 1 : A teste le code de B, B teste le code de A. Réponses aux questions.     | A et B      |                   |
 
 *Conseil : B n'a pas besoin d'attendre T1. B peut écrire dès le début le calcul des couverts déjà réservés un jour donné, dans un fichier à part, puis faire `git pull` quand A a poussé T1. Un fichier par tâche limite les conflits.*
 

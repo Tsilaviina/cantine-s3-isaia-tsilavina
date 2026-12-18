@@ -12,7 +12,7 @@ Une ligne par tâche (ou par correction importante).
 
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 |---|---|---|---|---|
-| | | | | |
+| 18-12-2026| | | | |
 | | | | | |
 | | | | | |
 
@@ -23,3 +23,5 @@ Une ligne par tâche (ou par correction importante).
 ## Apprentissages
 
 (Deux ou trois phrases : une notion maintenant comprise, une erreur à ne plus faire.)
+
+
