@@ -7,7 +7,7 @@
 |     | RAKOTONDRASOA RAZANADAHY Tendriniavo Isaia   | ETU004627         | isaia4627            |
 |     | RAZAFINDRAIBE Tsilavina Mendrika Fanantenana | ETU004634         | Tsilaviina                   |
 
-Adresse du dépôt public : 
+Adresse du dépôt public : https://github.com/Tsilaviina/cantine-s3-isaia-tsilavina.git
 
 ---
 
